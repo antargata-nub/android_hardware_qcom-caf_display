@@ -8,6 +8,7 @@ cc_library_shared {
         "libqservice",
     ],
     cflags: [
+        "-DDEBUG_CALC_FPS",
         "-DLOG_TAG=\"qdutils\"",
         "-Wno-sign-conversion",
     ],
@@ -17,4 +18,17 @@ cc_library_shared {
         "profiler.cpp"
     ],
 }
+
+cc_library_shared {
+    name: "libqdMetaData",
+    vendor_available: true,
+    system_ext_specific: true,
+    defaults: ["display_defaults"],
+    cflags: [
+        "-Wno-sign-conversion",
+        "-DLOG_TAG=\"qdmetadata\"",
+    ],
+    srcs: ["qdMetaData.cpp","qd_utils.cpp"],
+}
+
 

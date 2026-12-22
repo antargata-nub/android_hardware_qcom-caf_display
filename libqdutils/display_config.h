@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013 - 2016, 2018 - 2021, The Linux Foundation. All rights reserved.
+ * Copyright (c) 2013 - 2016, 2018 The Linux Foundation. All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are
@@ -51,6 +51,9 @@ namespace qdutils {
 enum {
     DISPLAY_PRIMARY = HWC_DISPLAY_PRIMARY,
     DISPLAY_EXTERNAL = HWC_DISPLAY_EXTERNAL,
+#ifdef QTI_BSP
+    DISPLAY_TERTIARY = HWC_DISPLAY_TERTIARY,
+#endif
     DISPLAY_VIRTUAL = HWC_DISPLAY_VIRTUAL,
 };
 
@@ -111,6 +114,10 @@ int isExternalConnected(void);
 // Returns 0 on success, negative values on errors
 int getDisplayAttributes(int dpy, DisplayAttributes_t& dpyattr);
 
+// Set HSIC data on a given display ID
+// Returns 0 on success, negative values on errors
+int setHSIC(int dpy, const HSICData_t& hsic_data);
+
 // get the active visible region for the display
 // Returns 0 on success, negative values on errors
 int getDisplayVisibleRegion(int dpy, hwc_rect_t &rect);
@@ -161,17 +168,6 @@ uint64_t getDsiClk(int dpy);
 
 // Get supported bit clk values.
 int getSupportedBitClk(int dpy, std::vector<uint64_t>& bit_rates);
-
-// Informs HWC about TWM entry/exit based on which NULL Display is connected
-// or disconnected.
-// mode   -> 0 for exit sequence, 1 for entry sequence.
-// is_twm ->
-//    0 for regular ambient mode
-//    1 for TWM with framework shutdown mode (If display is in ON state, then
-//      this would put display in DOZE state).
-//      Using 0 for mode value and 1 for is_twm is not valid, it may lead to
-//      state inconsistency between Android Framework and HAL.
-int setStandByMode(int mode, int is_twm);
 
 }; //namespace
 

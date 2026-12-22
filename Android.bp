@@ -5,10 +5,7 @@ cc_defaults {
         "-Wconversion",
         "-Wall",
         "-Werror",
-    ] + select(soong_config_variable("qtidisplay", "headless"), {
-        "true": ["-DTARGET_HEADLESS"],
-        default: [],
-    }),
+    ],
     shared_libs: [
         "liblog",
         "libcutils",
@@ -30,6 +27,12 @@ cc_library_headers {
         "sdm/include",
         "gralloc",
     ],
-    header_libs: ["libhardware_headers", "display_intf_headers"],
-    export_header_lib_headers: ["libhardware_headers", "display_intf_headers"],
+    header_libs: ["libhardware_headers"],
+    export_header_lib_headers: ["libhardware_headers"],
 }
+
+
+subdirs = [
+    "libqservice",
+    "libqdutils",
+]

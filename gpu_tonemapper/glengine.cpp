@@ -334,7 +334,7 @@ void checkGlError(const char *file, int line)
         break;
     }
 
-    ALOGE("glError %d (%s) %s:%d\n", error, pError, file, line);
+    ALOGE("glError %d (0x%x) %s:%d\n", error, error, file, line);
   }
 }
 

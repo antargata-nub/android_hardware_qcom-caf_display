@@ -515,10 +515,12 @@ DisplayError HWDevice::Commit(HWLayers *hw_layers) {
 
   LayerStack *stack = hw_layer_info.stack;
   stack->retire_fence_fd = mdp_commit.retire_fence;
+#ifdef VIDEO_MODE_DEFER_RETIRE_FENCE
   if (hw_panel_info_.mode == kModeVideo) {
     stack->retire_fence_fd = stored_retire_fence;
     stored_retire_fence =  mdp_commit.retire_fence;
   }
+#endif
   // MDP returns only one release fence for the entire layer stack. Duplicate this fence into all
   // layers being composed by MDP.
 
@@ -925,8 +927,7 @@ void HWDevice::GetHWPanelInfoByNode(int device_node, HWPanelInfo *panel_info) {
       } else if (!strncmp(tokens[0], "peak_brightness", strlen("peak_brightness"))) {
         panel_info->peak_luminance = UINT32(atoi(tokens[1]));
       } else if (!strncmp(tokens[0], "average_brightness", strlen("average_brightness"))) {
-        panel_info->average_luminance = UINT32(panel_info->peak_luminance +
-                                            panel_info->blackness_level) / 2;
+        panel_info->average_luminance = UINT32(atoi(tokens[1]));
       } else if (!strncmp(tokens[0], "blackness_level", strlen("blackness_level"))) {
         panel_info->blackness_level = UINT32(atoi(tokens[1]));
       } else if (!strncmp(tokens[0], "white_chromaticity_x", strlen("white_chromaticity_x"))) {
